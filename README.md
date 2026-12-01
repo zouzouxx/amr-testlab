@@ -277,12 +277,4 @@ amr-testlab/
 
 ---
 
-## 11. 简历与面试材料
 
-- [简历项目描述（可直接改）](docs/RESUME.md)
-- [测试设计说明](docs/TEST_DESIGN.md)
-- [缺陷报告：打滑漏检 / 行人碰撞](docs/BUG_REPORT.md)
-
-## License
-
-MIT
