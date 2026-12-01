@@ -1,0 +1,24 @@
+name: emergency_stop
+description: 1.2 m/s 满速直行时触发急停。测量安全通道响应、停稳时间与制动距离。
+tags: [safety, regression]
+seed: 2
+duration_s: 10
+map:
+  width: 12
+  height: 8
+  obstacles: []
+robot:
+  start: [1.0, 1.0, 0.0]
+  goal_tolerance: 0.20
+mission:
+  waypoints:
+    - [11.0, 1.0]
+faults: []
+actions:
+  - at_s: 5.0
+    type: emergency_stop
+thresholds:
+  max_estop_response_ms: 50.0
+  max_stop_time_ms: 600.0
+  max_stopping_distance_m: 0.35
+  min_clearance_m: 0.30
