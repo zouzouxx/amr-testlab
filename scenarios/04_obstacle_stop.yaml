@@ -1,0 +1,25 @@
+name: obstacle_stop
+description: 航点被静态货架完全遮挡。验证前向安全距离触发停车，而不是依赖规划器绕行。
+tags: [safety]
+seed: 3
+duration_s: 12
+map:
+  width: 12
+  height: 8
+  obstacles:
+    - type: rect
+      x: 4.6
+      y: 0.9
+      width: 1.0
+      height: 1.2
+      label: blocked-aisle-rack
+robot:
+  start: [1.0, 1.5, 0.0]
+  goal_tolerance: 0.20
+mission:
+  waypoints:
+    - [10.0, 1.5]
+thresholds:
+  min_clearance_m: 0.12
+  max_safety_interventions: 0
+  min_mission_progress: 0.30

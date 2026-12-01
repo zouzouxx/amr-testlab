@@ -1,0 +1,25 @@
+name: lidar_dropout
+description: 高速行驶中雷达断流 0.8 s。验证超时检测、受控停车，以及数据恢复后的任务续跑。
+tags: [fault, safety]
+seed: 13
+duration_s: 22
+map:
+  width: 12
+  height: 8
+  obstacles: []
+robot:
+  start: [1.0, 1.0, 0.0]
+  goal_tolerance: 0.22
+mission:
+  waypoints:
+    - [10.5, 1.0]
+faults:
+  - type: lidar_dropout
+    start_s: 3.5
+    duration_s: 0.8
+thresholds:
+  require_completed: true
+  require_sensor_timeout: 1
+  max_mission_time_s: 16.0
+  max_safety_interventions: 1
+  min_clearance_m: 0.25

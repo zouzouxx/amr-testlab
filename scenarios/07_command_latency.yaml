@@ -1,0 +1,35 @@
+name: command_latency
+description: 导航指令链路固定延迟 150 ms。验证控制器在迟滞下仍能收敛，不出现蛇形或碰撞。
+tags: [fault, regression]
+seed: 17
+duration_s: 45
+map:
+  width: 12
+  height: 8
+  obstacles:
+    - type: circle
+      x: 6.0
+      y: 4.0
+      radius: 0.45
+      label: center-pillar
+robot:
+  start: [1.0, 1.0, 0.0]
+  goal_tolerance: 0.22
+mission:
+  waypoints:
+    - [5.0, 1.0]
+    - [9.5, 1.0]
+    - [9.5, 5.0]
+    - [5.0, 5.0]
+    - [1.5, 5.0]
+faults:
+  - type: command_latency
+    start_s: 0.0
+    duration_s: 60.0
+    latency_ms: 150
+thresholds:
+  require_completed: true
+  max_mission_time_s: 38.0
+  max_cross_track_rmse_m: 0.30
+  max_cross_track_m: 0.60
+  min_clearance_m: 0.18
